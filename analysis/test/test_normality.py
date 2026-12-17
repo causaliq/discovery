@@ -8,6 +8,10 @@ from pandas import DataFrame
 from analysis.statistics import normality
 from causaliq_core.utils import dicts_same
 
+# Shapiro-Wilk expected values are for scipy >= 1.14 (required by the
+# causaliq packages); earlier scipy releases used the old Fortran
+# implementation and returned slightly different p-values.
+
 
 def test_normality_type_error_1_():  # no argument
     with pytest.raises(TypeError):
@@ -55,7 +59,7 @@ def test_normality_2_ok():  # single Gaussian distribution n = 50
 
     result = result.loc['s1'].to_dict()
     assert dicts_same(dict1=result, sf=6, strict=True,
-                      dict2={'Shapiro-Wilk': 0.876542,
+                      dict2={'Shapiro-Wilk': 0.876553,
                              'D\'Agostino': 0.772765,
                              'Kolmogorov-Smirnov': 0.995039,
                              'Anderson-Darling': 0.962989})
@@ -100,7 +104,7 @@ def test_normality_5_ok():  # single T-distribution df=15, n=5000
 
     result = result.loc['s1'].to_dict()
     assert dicts_same(dict1=result, sf=6, strict=False,
-                      dict2={'Shapiro-Wilk': 0.000324347,
+                      dict2={'Shapiro-Wilk': 0.000313874,
                              'D\'Agostino': 0.000114900,
                              'Kolmogorov-Smirnov': 0.287993,
                              'Anderson-Darling': 0.000198548})
@@ -115,7 +119,7 @@ def test_normality_6_ok():  # single lognormal, sigma=0.2
 
     result = result.loc['s1'].to_dict()
     assert dicts_same(dict1=result, sf=6, strict=False,
-                      dict2={'Shapiro-Wilk': 0.01057169,
+                      dict2={'Shapiro-Wilk': 0.0105718,
                              'D\'Agostino':  0.0605383,
                              'Kolmogorov-Smirnov': 0.396460,
                              'Anderson-Darling': 0.0140862})
@@ -130,7 +134,7 @@ def test_normality_7_ok():  # single uniform, 100
 
     result = result.loc['s1'].to_dict()
     assert dicts_same(dict1=result, sf=6, strict=False,
-                      dict2={'Shapiro-Wilk': 0.000974977,
+                      dict2={'Shapiro-Wilk': 0.000974975,
                              'D\'Agostino':  8.63224e-07,
                              'Kolmogorov-Smirnov': 0.386708,
                              'Anderson-Darling': 0.00343314})

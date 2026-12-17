@@ -1,6 +1,6 @@
 
 from pandas import Series
-from numpy import NaN
+from numpy import nan
 import pytest
 
 from causaliq_core.bn import BN
@@ -38,13 +38,13 @@ def test_kl_value_error1():  # inconsistent indices
 
 
 def test_kl_value_error2():  # NaN numbers
-    dist1 = Series(data={'a': 0.2, 'b': NaN})
+    dist1 = Series(data={'a': 0.2, 'b': nan})
     dist2 = Series(data={'a': 0.2, 'b': 0.8})
     with pytest.raises(ValueError):
         kl(dist1, dist2)
     with pytest.raises(ValueError):
         kl(dist2, dist1)
-    dist3 = Series(data={'a': NaN, 'b': NaN})
+    dist3 = Series(data={'a': nan, 'b': nan})
     with pytest.raises(ValueError):
         kl(dist1, dist3)
     with pytest.raises(ValueError):

@@ -3,7 +3,7 @@
 
 import pytest
 from pandas import DataFrame, read_csv
-from numpy import ndarray, NaN
+from numpy import ndarray, nan
 
 from data import TESTDATA_DIR
 from causaliq_data import Data
@@ -51,7 +51,7 @@ def test_constructor_type_error_3():  # both df and bn specified
 
 
 def test_constructor_value_error_1():  # missing data unsupported
-    df = DataFrame({'A': ['0', NaN, '1'], 'B': ['0', '0', '1']},
+    df = DataFrame({'A': ['0', nan, '1'], 'B': ['0', '0', '1']},
                    dtype='category')
     with pytest.raises(ValueError):
         Pandas(df=df)

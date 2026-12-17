@@ -596,6 +596,10 @@ def test_hc_best_abc_9_ok(know_abc_1, abc1):  # reverse non-existent edge
 
 
 def test_hc_best_abc_10_ok(know_abc_1, abc1):  # 10 rows not unbalanced
+    # Rule.get_seed() uses a process-global counter, so under pytest-xdist
+    # the seed depends on which worker runs this test. Pin it so the test
+    # is order-independent (seed 1 picks a non-degenerate half sample).
+    Rule._seed = 0
     best = BestDAGChanges()
     best.top = DAGChange(GraphAction.ADD, ('A', 'B'), 4.0, None)
     best.second = DAGChange(GraphAction.ADD, ('B', 'C'), 4.0, None)
